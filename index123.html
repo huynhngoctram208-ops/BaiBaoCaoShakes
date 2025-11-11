@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shakes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f4f4;
+  color: #333;
+}
+
+/* ✅ HEADER */
+.site-header {
+  background: #a00000;
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 32px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+  padding: 5px 0;
+  position: relative;
+}
+
+.nav a:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ffcc00;
+  transition: width 0.3s ease;
+}
+
+.nav a:hover:after {
+  width: 100%;
+}
+
+.nav a:hover {
+  color: #ffcc00;
+}
+
+.menu-search-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Header Search Styles */
+.header-search {
+  display: flex;
+  align-items: center;
+}
+
+.search-container {
+  position: relative;
+}
+
+.search-trigger {
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: 19.2px;
+}
+
+/* header-specific icon sizing (higher specificity than generic .search-trigger) */
+.header-search .search-trigger {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #f7d6d6; /* light red border */
+  background: transparent;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.header-search .search-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+.search-trigger:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.search-box {
+  position: absolute;
+  top: calc(100% + 15px);
+  left: -10px;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  width: 3000px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+}
+
+.search-box::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 12px;
+  height: 12px;
+  background: white;
+  transform: rotate(45deg);
+  box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.search-box.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+  border-color: #a00000;
+  box-shadow: 0 0 5px rgba(160, 0, 0, 0.2);
+}
+
+/* ✅ HERO BANNER FULL WIDTH 4 ẢNH */
+.hero-banner {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+}
+
+.hero-item {
+  width: 25%;
+}
+
+.hero-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.hero-overlay h1 {
+  font-size: 5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero-overlay p {
+  font-size: 1.4rem;
+  margin-top: 10px;
+}
+
+/* ✅ CHIA LAYOUT SAU HERO */
+.layout-wrapper {
+  display: flex;
+  align-items: flex-start;
+  padding: 60px;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 20%;
+  background: #fff;
+  padding: 30px 20px;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.sidebar h2 {
+  color: #a00000;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #a00000;
+  padding-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.sidebar li:hover {
+  color: #a00000;
+  font-weight: 600;
+}
+/* điều chỉnh phạm vi thanh bên tìm kiếm */
+.sidebar .search-container {
+  margin-bottom: 20px;
+}
+
+.sidebar .search-trigger {
+  background: #fff;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  transition: all 0.3s ease;
+}
+
+.sidebar .search-trigger:hover {
+  background: #f5f5f5;
+  border-color: #a00000;
+}
+
+.search-box {
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.search-box.hidden {
+  display: none;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-box input:focus {
+  border-color: #a00000;
+  box-shadow: 0 0 5px rgba(160, 0, 0, 0.2);
+}
+
+.main-content {
+  width: 80%;
+  overflow-x: hidden;
+}
+
+.menu-section {
+  background: #ffffff;
+  padding: 60px;
+  text-align: center;
+}
+
+.menu-section h2 {
+  margin-bottom: 40px;
+  font-size: 2.5rem;
+  color: #a00000;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.menu-item {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  transition: transform 0.3s;
+}
+
+.menu-item:hover {
+  transform: translateY(-10px);
+}
+
+.menu-item img {
+  width: 50%;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.category-item.active {
+  color: #a00000;
+  font-weight: 900;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ĐỒng hành */
+.cta-section {
+  background: #f9f7f3;
+padding: 60px;
+}
+
+.cta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.cta-item {
+  background: #ffffff;
+  border-radius: 8px;
+  text-align: center;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* Footer */
+.site-footer {
+  background: #222;
+  color: #ccc;
+  text-align: center;
+  padding: 40px;
+}
+
+.site-footer a {
+  color: #ffcc00;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="#" class="logo">SHAKES</a>
+      <div style="display: flex; align-items: center;">
+        <nav class="nav">
+          <ul>
+            <li><div class="menu-search-group">
+              <div class="header-search">
+                <div class="search-container">
+                  <div class="search-trigger" aria-hidden="false" role="button" tabindex="0">
+                    <!-- Inline SVG magnifier icon (transparent background) -->
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M21 21l-4.35-4.35" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="search-box hidden">
+                    <input type="text" id="search-input" placeholder="Nhập tên sản phẩm...">
+                  </div>
+                </div>
+              </div>
+              <a href="#">Thực Đơn</a>
+            </div></li>
+            <li><a href="about.html">Về Shakes</a></li>
+            <li><a href="#">Liên Hệ</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <section class="hero-banner">
+    <div class="hero-overlay">
+      <h1>SHAKES</h1>
+      <p>Topping chuẩn vị</p>
+    </div>
+
+    <div class="hero-item"><img src="photo/poster1.jpg" alt="banner1"></div>
+    <div class="hero-item"><img src="photo/poster2.jpg" alt="banner2"></div>
+    <div class="hero-item"><img src="photo/poster3.jpg" alt="banner3"></div>
+    <div class="hero-item"><img src="photo/poster4.jpg" alt="banner4"></div>
+  </section>
+  <div class="layout-wrapper">
+    <aside class="sidebar">
+      <h2>Danh Mục</h2>
+      <ul>
+        <li class="category-item active" data-category="all">TẤT CẢ</li>
+        <li class="category-item" data-category="ca-phe">CÀ PHÊ</li>
+        <li class="category-item" data-category="tra">TRÀ</li>
+        <li class="category-item" data-category="tra-trai-cay">TRÀ TRÁI CÂY</li>
+        <li class="category-item" data-category="sinh-to">SINH TỐ</li>
+      </ul>
+    </aside>
+    <div class="main-content">
+      <section class="menu-section container">
+        <h2>Thực Đơn Nổi Bật</h2>
+        <div class="menu-grid">
+          <div class="menu-item" data-category="ca-phe"><img src="photo/32-01.png"><h3>Cà Phê</h3><p>Machiato, Espresso, Latte…</p></div>
+          <div class="menu-item" data-category="tra-trai-cay"><img src="photo/tra-dao-cam-sa-kitecoffee.png"><h3>Trà Đào Cam Sả</h3><p>Trà, Trà trái cây...</p></div>
+          <div class="menu-item" data-category="tra-trai-cay"><img src="photo/tra-dau-vai-768x768.png"><h3>Trà Dâu Vải</h3><p>Machiato, Espresso, Latte…</p></div>
+          <div class="menu-item" data-category="tra"><img src="photo/tra-hoa-lac-than-kitecoffee-768x768.png"><h3>Trà Hoa Lạc Thần</h3><p>Trà, Trà trái cây...</p></div>
+          <div class="menu-item" data-category="tra-trai-cay"><img src="photo/tra-mang-cau-xiem.png"><h3>Trà Mãng Cầu Xiêm</h3><p>Trà, Trà trái cây...</p></div>
+          <div class="menu-item" data-category="tra-trai-cay"><img src="photo/tra-mang-cau-artiso.png"><h3>Trà Mãng Cầu Atiso</h3><p>Trà, Trà trái cây...</p></div>
+          <div class="menu-item" data-category="ca-phe"><img src="photo/ca-phe-muoi-kite-coffee.png"><h3>Cà Phê Muối</h3><p>Machiato, Espresso, Latte…</p></div>
+          <div class="menu-item" data-category="ca-phe"><img src="photo/1-01.png"><h3>Cà Phê Nâu</h3><p>Machiato, Espresso, Latte…</p></div>
+          <div class="menu-item" data-category="ca-phe"><img src="photo/34-01.png"><h3>Cà Phê Kem Tươi</h3><p>Machiato, Espresso, Latte…</p></div>
+          <div class="menu-item" data-category="ca-phe"><img src="photo/6-01.png"><h3>Machiato Kem Muối</h3><p>Machiato, Espresso, Latte…</p></div>
+          <div class="menu-item" data-category="ca-phe"><img src="photo/8-01.png"><h3>Americano</h3><p>Machiato, Espresso, Latte…</p></div>
+          <div class="menu-item" data-category="ca-phe"><img src="photo/Espresso-Cam-min-768x768.png"><h3>Expresso Cam</h3><p>Machiato, Espresso, Latte…</p></div>
+          <div class="menu-item" data-category="ca-phe"><img src="photo/9-01.png"><h3>Latte</h3><p>Machiato, Espresso, Latte…</p></div>
+          <div class="menu-item" data-category="ca-phe"><img src="photo/bac-xiu-nong-kitecoffee-thumb-768x768.png"><h3>Bạc Xỉu Kem</h3><p>Machiato, Espresso, Latte…</p></div>
+          <div class="menu-item" data-category="ca-phe"><img src="photo/3-01.png"><h3>Bạc Xỉu Cốt Dừa</h3><p>Machiato, Espresso, Latte…</p></div>
+          <div class="menu-item" data-category="sinh-to"><img src="photo/Smoothie-cookie-chuoi-kite-768x768.png"><h3>Sinh Tố Cookie Chuối</h3><p>Sinh tố, đá xay…</p></div>
+          <div class="menu-item" data-category="sinh-to"><img src="photo/9853-768x768.png"><h3>Bạc Xỉu Cốt Dừa</h3><p>Machiato, Espresso, Latte…</p>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div class="container">
+          <h2>Đồng Hành Cùng Shakes</h2>
+          <div class="cta-grid">
+            <div class="cta-item"><img src="app.png"><h4>Ứng Dụng Shakes</h4></div>
+            <div class="cta-item"><img src="card.png"><h4>Thẻ Shakes</h4></div>
+<div class="cta-item"><img src="career.png"><h4>Nghề Nghiệp</h4></div>
+            <div class="cta-item"><img src="drink.png"><h4>Nước Ngon Thưởng Vị</h4></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container">
+          <p>© 2025 GG Choco boo boo. All rights reserved.</p>
+          <div class="social">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">YouTube</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+</div>
+
+  <script>
+
+    (function () {
+      const cats = document.querySelectorAll('.category-item');
+      const items = document.querySelectorAll('.menu-item');
+
+      function filterBy(category) {
+        items.forEach(item => {
+          const itemCats = (item.dataset.category || '').split(/\s+/).filter(Boolean);
+          if (category === 'all' || itemCats.includes(category)) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      }
+
+      cats.forEach(cat => {
+        cat.addEventListener('click', () => {
+          cats.forEach(c => c.classList.remove('active'));
+          cat.classList.add('active');
+          filterBy(cat.dataset.category);
+        });
+        cat.tabIndex = 0;
+        cat.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            cat.click();
+          }
+        });
+      });
+    })();
+
+    // Chức năng tìm kiếm
+    (function() {
+      const searchTrigger = document.querySelector('.search-trigger');
+      const searchBox = document.querySelector('.search-box');
+      const searchInput = document.querySelector('#search-input');
+      const menuItems = document.querySelectorAll('.menu-item');
+
+      // Chuyển đổi hộp tìm kiếm
+      searchTrigger.addEventListener('click', () => {
+        searchBox.classList.toggle('hidden');
+        if (!searchBox.classList.contains('hidden')) {
+          searchInput.focus();
+        }
+      });
+
+      // Chức năng tìm kiếm
+      searchInput.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        
+        menuItems.forEach(item => {
+          const title = item.querySelector('h3').textContent.toLowerCase();
+          const description = item.querySelector('p').textContent.toLowerCase();
+          
+          if (title.includes(searchTerm) || description.includes(searchTerm)) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+
+      // Đóng hộp tìm kiếm khi nhấp ra ngoài
+      document.addEventListener('click', (e) => {
+        if (!searchBox.classList.contains('hidden') && 
+            !searchBox.contains(e.target) && 
+            !searchTrigger.contains(e.target)) {
+          searchBox.classList.add('hidden');
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
